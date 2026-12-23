@@ -319,13 +319,17 @@ function checkLlpin(letters, middle, digits) {
   const goodSeries = repairPart({ size: 3, needs: "letters", characters: first.main });
   const goodNumber = repairPart({ size: 4, needs: "digits", characters: last.main });
   const possible = goodSeries && goodNumber && goodSeries[0] === "A" && goodNumber !== "0000";
-  const facts = {
+  let facts = {
     kind: "LLP",
     listing: DOES_NOT_APPLY,
     state: NOT_STATED,
     year: NOT_STATED,
     type: "Limited liability partnership",
   };
+  // INV-2024 is probably an invoice number, so we do not say that it is an LLP.
+  if (/^[B-Z]/.test(series)) {
+    facts = { kind: CANNOT_TELL, listing: CANNOT_TELL, state: CANNOT_TELL, year: CANNOT_TELL, type: CANNOT_TELL };
+  }
   return finish(text, "LLPIN", mistakes, possible ? `${goodSeries}-${goodNumber}` : null, facts, warnings);
 }
 

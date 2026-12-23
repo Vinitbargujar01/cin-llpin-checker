@@ -110,6 +110,8 @@ const TESTS = [
     expect: [{ status: "wrong", says: ["The digits cannot be 0000."], marked: ["0000"], fix: null }] },
   { name: "20. A series that does not start with A", paste: "ZZZ-1234\nINV-2024",
     expect: [{ status: "wrong", says: ["LLPINs issued so far all start with A."], marked: ["Z"], fix: null }, { status: "wrong", says: ["LLPINs issued so far all start with A."], marked: ["I"], fix: null }] },
+  { name: "Do not say that an invoice number is an LLP", paste: "INV-2024",
+    expect: [{ status: "wrong", facts: { kind: "Can’t tell", listing: "Can’t tell", state: "Can’t tell", year: "Can’t tell", type: "Can’t tell" } }] },
   { name: "A letter is missing", paste: "AH-7442",
     expect: [{ status: "wrong", says: ["The first part has 2 letters. It needs 3."], marked: ["AH"], fix: null }] },
   { name: "A letter in place of a digit, without a hyphen", paste: "AAA12O4",

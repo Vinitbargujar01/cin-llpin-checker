@@ -86,6 +86,7 @@ GOI, SGC and NPL do not say whether the company is public or private. The page s
 - All 556,609 real ones fit this shape. (The list also has one FileSure test page, `SIE-0001`.)
 - `0000` never appears in 63 series, so it is wrong.
 - Every real one starts with A, so any other first letter is **not valid**. The reason is shown. This stops `INV-2024` from being called an LLPIN.
+- For such a number, the facts say "Can't tell", because it may not be an LLP at all. (Added after the iPhone test.)
 - The series runs from AAA to ADF so far, with a gap from ABE to ABY. Numbers starting with A in the gap, or after ADF, are **valid**. ABE to ABY gets a warning. After ADF there is no warning, because new series open every few weeks.
 - An LLPIN holds **no state and no year**. The page says "Not part of an LLPIN". Listing says "Does not apply to LLPs".
 

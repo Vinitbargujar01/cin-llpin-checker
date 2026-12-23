@@ -57,7 +57,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 ## Not tested
 
-A real iPhone, and a real screen reader. The page was tested in Chrome and Safari on a Mac and in Chrome on an Android phone.
+A real screen reader. The page was tested in Chrome and Safari on a Mac, in Chrome on an Android phone, and in Safari on an iPhone.
 
 ## Credits
 
