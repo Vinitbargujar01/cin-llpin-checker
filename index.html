@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The browser may load only our own files. It may not send anything anywhere. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <!-- iPhones must not turn our digits into phone links. -->
+  <meta name="format-detection" content="telephone=no">
+  <meta name="referrer" content="no-referrer">
+  <title>CIN and LLPIN checker</title>
+  <meta name="description" content="Paste a list of company (CIN) and LLP (LLPIN) numbers. See what each one means, or exactly what is wrong with it. Your list stays in your browser.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page">
+    <header class="top">
+      <h1>CIN and LLPIN checker</h1>
+      <p>Paste company or LLP numbers. See what each one means, or exactly what is wrong with it.</p>
+    </header>
+
+    <main class="columns">
+      <section class="paste" aria-label="Your numbers">
+        <label class="paste-label" for="box">Your numbers, one per line</label>
+        <!-- The data-gramm settings ask the Grammarly extension not to read the list. -->
+        <textarea class="paste-box" id="box" wrap="off" aria-describedby="message" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" translate="no" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false" placeholder="L17110MH1973PLC019786&#10;AAA-1234"></textarea>
+        <div class="paste-message" id="message" role="status">
+          <span id="message-text"></span>
+          <button class="link" id="undo" type="button" hidden>Undo</button>
+        </div>
+        <p class="only-for-screen-readers" id="announcement" role="status"></p>
+        <div class="paste-buttons">
+          <button class="button main" id="check" type="button">Check numbers</button>
+          <button class="button" id="example" type="button">Try an example</button>
+          <button class="button" id="clear" type="button" hidden>Clear</button>
+        </div>
+        <p class="privacy">Your list stays in this browser.</p>
+        <noscript><p class="paste-message">This page needs JavaScript to check your numbers. Please turn it on.</p></noscript>
+      </section>
+
+      <section class="explain" id="explain">
+        <h2>What a company number tells you</h2>
+        <p class="whole" aria-hidden="true" translate="no">L17110MH1973PLC019786</p>
+        <ol class="anatomy">
+          <li class="n1"><span class="part" translate="no">L</span><span class="means">Listed or unlisted <small>(L or U)</small></span></li>
+          <li class="n2"><span class="part">17110</span><span class="means">Type of business, as a number</span></li>
+          <li class="n3"><span class="part" translate="no">MH</span><span class="means">State <small>(Maharashtra)</small></span></li>
+          <li class="n4"><span class="part">1973</span><span class="means">Year of incorporation</span></li>
+          <li class="n5"><span class="part" translate="no">PLC</span><span class="means">Type of company <small>(public)</small></span></li>
+          <li class="n6"><span class="part">019786</span><span class="means">Registration number</span></li>
+        </ol>
+        <p class="llpin">An LLP number, such as <span class="number" translate="no">AAA-1234</span>, is shorter. It does not contain a state, a year or a company type.</p>
+      </section>
+
+      <section class="results" id="results" aria-labelledby="totals" hidden>
+        <h2 class="totals" id="totals" tabindex="-1"></h2>
+        <p class="meaning">Valid means the number is written correctly. It does not prove that the company exists.</p>
+        <p class="meaning" id="blank-lines" hidden></p>
+        <p class="outdated" id="outdated" hidden>You changed the list. Press “Check numbers” to update these results.</p>
+        <div class="toolbar">
+          <div class="filters" id="filters" role="group" aria-label="Show"></div>
+          <button class="button" id="fix-all" type="button" hidden></button>
+        </div>
+        <div class="column-names" aria-hidden="true">
+          <span>Kind</span><span>Listing</span><span>State</span><span>Year</span><span>Type</span>
+        </div>
+        <ol class="result-list" id="list"></ol>
+        <div class="more" id="more" hidden>
+          <button class="button" id="show-more" type="button">Show 100 more</button>
+          <span id="showing"></span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">An independent project made for FileSure. Not an official FileSure page.</footer>
+  </div>
+
+  <script src="codes.js"></script>
+  <script src="rules.js"></script>
+  <script src="find.js"></script>
+  <script src="page.js"></script>
+</body>
+</html>

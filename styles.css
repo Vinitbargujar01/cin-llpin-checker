@@ -1,0 +1,346 @@
+/* ---------- Fonts, stored in this project ---------- */
+
+@font-face {
+  font-family: "Atkinson Next";
+  src: url("fonts/atkinson-next.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atkinson Mono";
+  src: url("fonts/atkinson-mono.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+/* ---------- Colours and sizes: change them here ---------- */
+
+:root {
+  --ink: #1b2740;        /* main text */
+  --ink-soft: #566075;   /* labels and notes */
+  --line: #dfe2ea;       /* thin dividing lines */
+  --page: #ffffff;
+  --action: #7c3f98;     /* buttons and links only */
+  --action-dark: #63307b;
+  --mistake: #b42318;    /* mistakes only */
+
+  --text-font: "Atkinson Next", system-ui, sans-serif;
+  --number-font: "Atkinson Mono", ui-monospace, monospace;
+}
+
+/* ---------- Basics ---------- */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 400 1.0625rem/1.5 var(--text-font);
+}
+
+h1, h2, p, ol, ul, dl, dd { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+[hidden] { display: none !important; }
+
+:focus-visible {
+  outline: 3px solid var(--action);
+  outline-offset: 2px;
+}
+
+.number { font-family: var(--number-font); }
+
+.only-for-screen-readers { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* ---------- Buttons ---------- */
+
+.button {
+  min-height: 44px;
+  padding: 0.5rem 1.125rem;
+  border: 1px solid var(--action);
+  border-radius: 8px;
+  background: var(--page);
+  color: var(--action);
+  font: 600 1rem/1.3 var(--text-font);
+  cursor: pointer;
+}
+
+.button:hover { border-color: var(--action-dark); color: var(--action-dark); }
+
+.button:disabled { border-color: var(--line); color: var(--ink-soft); cursor: not-allowed; }
+
+/* A small button that looks like a link. */
+.link {
+  min-height: 44px;
+  padding: 0 0.5rem;
+  border: 0;
+  background: none;
+  color: var(--action);
+  font: 600 1em/1.3 var(--text-font);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.button.main { background: var(--action); color: #ffffff; }
+.button.main:hover { background: var(--action-dark); color: #ffffff; }
+
+/* ---------- Page layout ---------- */
+
+.page {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.top { padding: 2rem 0 1.5rem; }
+
+.top h1 {
+  font-size: 1.875rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.top p { margin-top: 0.5rem; color: var(--ink-soft); max-width: 80ch; text-wrap: pretty; }
+
+.footer {
+  margin-top: 4rem;
+  padding: 1.25rem 0 2rem;
+  border-top: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
+/* ---------- The paste box ---------- */
+
+.paste-label { display: block; margin-bottom: 0.5rem; font-weight: 600; }
+
+.paste-box {
+  display: block;
+  width: 100%;
+  height: 11rem;
+  padding: 0.75rem 0.875rem;
+  border: 1px solid #8b93a5;
+  border-radius: 10px;
+  background: var(--page);
+  color: var(--ink);
+  font: 400 1rem/1.6 var(--number-font);
+  white-space: pre; /* each line stays on one row, so the line numbers match */
+  overflow: auto;
+  resize: vertical;
+}
+
+.paste-box::placeholder { color: #6a7387; opacity: 1; }
+
+.paste-message { font-weight: 600; }
+.paste-message span:not(:empty) { display: inline-block; margin-top: 0.5rem; }
+.paste-buttons { display: flex; flex-wrap: wrap; gap: 0.625rem; margin-top: 0.875rem; }
+.privacy { margin-top: 0.875rem; color: var(--ink-soft); font-size: 0.9375rem; }
+
+/* ---------- First visit: one number, explained ---------- */
+
+.explain { margin-top: 2.5rem; }
+.explain h2 { font-size: 1.25rem; font-weight: 600; line-height: 1.3; }
+
+.anatomy { margin-top: 1rem; border-top: 1px solid var(--line); }
+
+.anatomy li {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  gap: 1rem;
+  align-items: baseline;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.anatomy .part { font-family: var(--number-font); font-size: 1.25rem; font-weight: 600; }
+.anatomy small { color: var(--ink-soft); font-size: 1em; }
+
+.explain .whole { margin-top: 1rem; font: 600 min(1.5rem, 6.6vw)/1.3 var(--number-font); }
+.explain .llpin { margin-top: 1.5rem; max-width: 60ch; }
+
+/* ---------- Totals above the results ---------- */
+
+.results { margin-top: 2.5rem; }
+.totals { scroll-margin-top: 1rem; font-size: 1.5rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
+.meaning { margin-top: 0.375rem; color: var(--ink-soft); max-width: 65ch; }
+
+.outdated { margin-top: 0.75rem; padding: 0.625rem 0.875rem; border: 1px solid var(--ink); border-radius: 8px; max-width: 65ch; }
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 1.25rem;
+}
+
+.filters { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+
+.filters button {
+  min-height: 44px;
+  padding: 0.375rem 0;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--ink-soft);
+  font: 400 1rem/1.3 var(--text-font);
+  cursor: pointer;
+}
+
+.filters button:hover { color: var(--ink); }
+.filters button[aria-pressed="true"] { border-color: var(--ink); color: var(--ink); font-weight: 600; }
+
+/* ---------- One result ---------- */
+
+.column-names { display: none; }
+
+.result-list { margin-top: 0.75rem; border-top: 1px solid var(--line); }
+.result { padding: 1rem 0 1.125rem; border-bottom: 1px solid var(--line); }
+
+.result-top { display: flex; flex-direction: column; gap: 0.25rem 1rem; }
+.result-side { display: flex; flex-direction: row-reverse; justify-content: space-between; align-items: center; }
+
+.result .number { font-size: 1.1875rem; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+
+.line-name { color: var(--ink-soft); font-size: 0.9375rem; }
+.verdict { display: inline-flex; gap: 0.375rem; align-items: center; font-weight: 600; white-space: nowrap; }
+.verdict svg { width: 1.125rem; height: 1.125rem; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.other-text { overflow-wrap: anywhere; }
+.verdict.wrong { color: var(--mistake); }
+
+/* The parts of a number sit slightly apart. This is only spacing:
+   copying the number does not copy any spaces. */
+.piece { display: inline-block; margin-right: 0.22em; }
+.piece:last-child { margin-right: 0; }
+
+/* The wrong characters: a bracket below them, and a small number if there are several. */
+.bad { display: inline-block; position: relative; margin-bottom: 0.5rem; color: var(--mistake); }
+.bad.gap { min-width: 0.6em; white-space: pre; -webkit-user-select: none; user-select: none; } /* something is missing here */
+
+.bad::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -0.3125rem;
+  left: 0;
+  height: 0.4375rem;
+  border: 2px solid var(--mistake);
+  border-top: 0;
+}
+
+.bad[data-mark] { margin-bottom: 1.5rem; }
+
+.bad[data-mark]::before {
+  content: attr(data-mark);
+  content: attr(data-mark) / ""; /* screen readers skip it, or it sounds like part of the number */
+  position: absolute;
+  top: calc(100% + 0.3125rem);
+  right: 0;
+  left: 0;
+  font: 600 0.8125rem/1.2 var(--text-font);
+  text-align: center;
+}
+
+.mistakes { margin-top: 0.375rem; }
+.mistakes li { display: flex; gap: 0.5rem; max-width: 62ch; }
+.mistakes .mark { flex: none; min-width: 1ch; color: var(--mistake); font-weight: 600; }
+
+.fix { display: flex; flex-wrap: wrap; gap: 0.5rem 0.875rem; align-items: center; margin-top: 0.625rem; }
+.fix .number { font-size: 1.0625rem; }
+.note { margin-top: 0.375rem; max-width: 62ch; }
+.quiet { margin-top: 0.375rem; color: var(--ink-soft); font-size: 0.9375rem; overflow-wrap: anywhere; }
+
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem 1rem; margin-top: 0.625rem; }
+.facts dt { color: var(--ink-soft); font-size: 0.875rem; line-height: 1.3; }
+.facts dd { line-height: 1.35; }
+.facts .type { grid-column: 1 / -1; }
+.facts .unknown { color: var(--ink-soft); }
+
+.more { display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; align-items: center; margin-top: 1.25rem; }
+
+/* ---------- Phone ---------- */
+
+/* After a fix, "Undo" stays in view at the bottom of the screen. */
+@media (max-width: 959px) {
+  .totals:focus { outline: none; } /* after a paste, the page moves here by itself */
+  .can-undo {
+    position: fixed;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    left: 0.75rem;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.25rem 0.5rem 0.25rem 1rem;
+    border-radius: 10px;
+    background: var(--ink);
+    color: #ffffff;
+  }
+  .can-undo span:not(:empty) { margin: 0; }
+  .can-undo .link { margin-left: auto; color: #ffffff; }
+  .can-undo .link:focus-visible { outline-color: #ffffff; }
+  .page:has(.can-undo) { padding-bottom: 4rem; }
+}
+
+/* ---------- Laptop ---------- */
+
+@media (min-width: 960px) {
+  .page { padding: 0 2rem; }
+  .top { padding: 3rem 0 2.25rem; }
+  .top h1 { font-size: 2.5rem; }
+  .top p { font-size: 1.125rem; }
+
+  .columns { display: grid; grid-template-columns: 21.5rem minmax(0, 1fr); gap: 3.5rem; align-items: start; }
+  .paste { position: sticky; top: 1.5rem; }
+  .paste-box { height: min(24rem, 50vh); }
+  .explain, .results { margin-top: 0; }
+
+  /* The example becomes a diagram: each label drops a line to its part. */
+  .explain .whole { display: none; }
+  .anatomy {
+    display: grid;
+    grid-template-columns: repeat(6, max-content) 1fr;
+    grid-template-rows: repeat(6, 2.375rem) auto;
+    column-gap: 0.5rem;
+    margin-top: 1.5rem;
+    border: 0;
+  }
+  .anatomy li { display: contents; }
+  .anatomy .part { grid-row: 7; grid-column: var(--n); font-size: min(2.625rem, 3.4vw); line-height: 1.2; }
+  .anatomy .means { grid-row: var(--n); grid-column: var(--n) / -1; padding-left: 0.625rem; line-height: 1.2; white-space: nowrap; }
+  .anatomy li::before {
+    content: "";
+    grid-row: var(--n) / 7;
+    grid-column: var(--n);
+    border-left: 2px solid var(--action);
+    margin: 0.125rem 0 0.125rem;
+  }
+
+  /* One row of column names, so the labels are not repeated. */
+  .column-names, .facts { display: grid; grid-template-columns: 5rem 7rem 1.15fr 5.25rem 1.2fr; gap: 0 1rem; }
+  .column-names {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    margin-top: 0.75rem;
+    padding: 0.5rem 0;
+    background: var(--page);
+    border-bottom: 1px solid var(--line);
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+  }
+  .result-list { margin-top: 0; border-top: 0; }
+  .result-top { flex-direction: row; justify-content: space-between; align-items: flex-start; }
+  .result-side { flex-direction: row; gap: 0.875rem; }
+  .facts .type { grid-column: auto; }
+  .facts dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+
+/* Which column each part of the example number uses. */
+.n1 { --n: 1; } .n2 { --n: 2; } .n3 { --n: 3; }
+.n4 { --n: 4; } .n5 { --n: 5; } .n6 { --n: 6; }

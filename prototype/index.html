@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Prototype: CIN and LLPIN checker</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="prototype.css">
+</head>
+<body>
+
+  <nav class="switcher" aria-label="Prototype situations">
+    <p>Design prototype. The results are made up and nothing is really checked.</p>
+    <div id="situations"></div>
+  </nav>
+
+  <div class="page">
+    <header class="top">
+      <h1>CIN and LLPIN checker</h1>
+      <p>Paste company or LLP numbers. See what each one means, or exactly what is wrong with it.</p>
+    </header>
+
+    <main class="columns">
+      <section class="paste" aria-label="Your numbers">
+        <label class="paste-label" for="box">Your numbers, one per line</label>
+        <textarea class="paste-box" id="box" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="L17110MH1973PLC019786&#10;AAA-1234"></textarea>
+        <p class="paste-message" id="message" hidden>The box is empty. Paste your numbers, one per line.</p>
+        <div class="paste-buttons">
+          <button class="button main" type="button">Check numbers</button>
+          <button class="button" type="button">Try an example</button>
+        </div>
+        <p class="privacy">Your list stays in this browser.</p>
+      </section>
+
+      <section class="explain" id="explain">
+        <h2>What a company number tells you</h2>
+        <p class="whole" aria-hidden="true">L17110MH1973PLC019786</p>
+        <ol class="anatomy">
+          <li class="n1"><span class="part">L</span><span class="means">Listed or unlisted <small>(L or U)</small></span></li>
+          <li class="n2"><span class="part">17110</span><span class="means">Type of business, as a number</span></li>
+          <li class="n3"><span class="part">MH</span><span class="means">State <small>(Maharashtra)</small></span></li>
+          <li class="n4"><span class="part">1973</span><span class="means">Year of incorporation</span></li>
+          <li class="n5"><span class="part">PLC</span><span class="means">Type of company <small>(public)</small></span></li>
+          <li class="n6"><span class="part">019786</span><span class="means">Registration number</span></li>
+        </ol>
+        <p class="llpin">An LLP number, such as <span class="number">AAA-1234</span>, is shorter. It does not contain a state, a year or a company type.</p>
+      </section>
+
+      <section class="results" id="results" aria-label="Results" hidden>
+        <h2 class="totals" id="totals"></h2>
+        <p class="meaning">Valid means the number is written correctly. It does not prove that the company exists.</p>
+        <div class="toolbar">
+          <div class="filters" id="filters" role="group" aria-label="Show"></div>
+          <button class="button" id="fix-all" type="button" hidden></button>
+        </div>
+        <div class="column-names" aria-hidden="true">
+          <span>Kind</span><span>Listing</span><span>State</span><span>Year</span><span>Type</span>
+        </div>
+        <ol class="result-list" id="list"></ol>
+        <div class="more" id="more" hidden>
+          <button class="button" type="button">Show 100 more</button>
+          <span>Showing 100 of 10,000</span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">An independent project made for FileSure. Not an official FileSure page.</footer>
+  </div>
+
+  <script src="prototype.js"></script>
+</body>
+</html>
